@@ -1,0 +1,88 @@
+@font-face { font-family: 'Chango'; src: url('./fonts/chango.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Grandstander'; src: url('./fonts/grandstander.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --ink: #14204a;
+  --gap: clamp(6px, 1vw, 12px);
+  --sign: clamp(104px, 24vmin, 210px);
+  font-family: 'Grandstander', 'Comic Sans MS', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--ink); -webkit-tap-highlight-color: transparent; }
+
+main { position: relative; }
+
+/* Two by two fills the screen; more games would continue below */
+ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc((100vh - 3 * var(--gap)) / 2);
+  grid-auto-rows: calc((100dvh - 3 * var(--gap)) / 2);
+  gap: var(--gap);
+  padding: var(--gap);
+}
+li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 34px);
+  background: var(--color);
+  color: var(--tag-ink);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+a:focus-visible { outline: 6px solid #fff; outline-offset: -10px; box-shadow: inset 0 0 0 10px var(--ink); }
+
+.picture { flex: 1; min-height: 0; overflow: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transition: scale .3s ease-out; }
+a:hover img, a:focus-visible img { scale: 1.06; }
+a:active img { scale: .98; }
+
+/* Name tags lie along the outer edge, away from the sign in the middle */
+.tag { padding: clamp(8px, 1.6vmin, 16px) clamp(10px, 2.4vw, 26px); }
+li:nth-child(4n + 3) .tag, li:nth-child(4n) .tag { order: 1; }
+li:nth-child(even) .tag { text-align: right; }
+.name { display: block; font-family: 'Chango', sans-serif; font-weight: 400; font-size: clamp(.95rem, 3.6vw, 2.3rem); line-height: 1.1; white-space: nowrap; }
+.text { display: block; margin-top: 3px; font-size: clamp(.86rem, 1.7vw, 1.2rem); line-height: 1.2; text-wrap: balance; }
+
+h1 {
+  position: absolute;
+  z-index: 1;
+  top: 50vh;
+  top: 50dvh;
+  left: 50%;
+  width: var(--sign);
+  height: var(--sign);
+  translate: -50% -50%;
+  rotate: -7deg;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border: var(--gap) solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Chango', sans-serif;
+  font-weight: 400;
+  font-size: calc(var(--sign) * .165);
+  line-height: 1.15;
+  /* Taps go to the game below */
+  pointer-events: none;
+}
+
+@media (max-height: 480px) {
+  .tag { display: flex; align-items: baseline; gap: 12px; padding-block: 7px 5px; }
+  li:nth-child(even) .tag { flex-direction: row-reverse; }
+  .name { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img { transition: none; }
+}

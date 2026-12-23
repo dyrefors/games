@@ -1,0 +1,1442 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Bubble Bath! — Game Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1a2e;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* ── Game wrapper & field ─────────────────────────────────────────── */
+
+.game-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.game-field {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b2e8ff 0%, #e0f7ff 55%, #fff9e6 100%);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #ff85b3, #ff5588);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 85, 136, 0.5);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 0.3px;
+}
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 85, 136, 0.6); }
+.btn:active { transform: translateY(0);    box-shadow: 0 2px 8px  rgba(255, 85, 136, 0.4); }
+.btn-large  { padding: 14px 36px; font-size: 17px; }
+
+/* ── Overlays ─────────────────────────────────────────────────────── */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 30, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 10;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SELECT SCREEN
+   ═══════════════════════════════════════════════════════════════════ */
+
+.select-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 20px;
+  background: linear-gradient(180deg, #b2e8ff 0%, #e0f7ff 100%);
+}
+
+.select-title {
+  font-size: 30px;
+  font-weight: 900;
+  color: #2a6fa8;
+  text-shadow: 0 2px 6px rgba(42, 111, 168, 0.25);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.select-subtitle {
+  font-size: 14px;
+  color: #5a9abf;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ── Animal Card ──────────────────────────────────────────────────── */
+
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: 0 3px 10px rgba(42, 111, 168, 0.12);
+}
+
+.animal-card:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 22px rgba(42, 111, 168, 0.25);
+  border-color: #7ec8e3;
+}
+
+.animal-card:active {
+  transform: scale(0.97);
+}
+
+.animal-card-preview {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.animal-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3a7abf;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BATH SCENE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.bath-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18px;
+}
+
+/* ── Step progress dots ───────────────────────────────────────────── */
+
+.step-progress {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(42, 111, 168, 0.2);
+  border: 2px solid rgba(42, 111, 168, 0.35);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.step-dot--done {
+  background: #4caf50;
+  border-color: #3a9a40;
+}
+
+.step-dot--active {
+  background: #ff9800;
+  border-color: #e68900;
+  box-shadow: 0 0 8px rgba(255, 152, 0, 0.6);
+}
+
+.step-dot--next {
+  background: rgba(255, 152, 0, 0.35);
+  border-color: #e68900;
+  animation: dot-next-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dot-next-pulse {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 6px rgba(255, 152, 0, 0.5); }
+}
+
+/* ── Bathtub ──────────────────────────────────────────────────────── */
+
+.bathtub-wrap {
+  position: relative;
+  width: 300px;
+  height: 210px;
+  margin-bottom: 18px;
+}
+
+/* Tub body */
+.bathtub {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(180deg, #e8f4fc 0%, #d0eaf8 100%);
+  border: 3px solid #8fc8e0;
+  border-radius: 0 0 60px 60px;
+  overflow: hidden;
+}
+
+/* Water fill */
+.bathtub::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(100, 200, 255, 0.45) 0%, rgba(60, 160, 220, 0.6) 100%);
+  border-radius: 0 0 56px 56px;
+  transition: background 0.8s ease;
+}
+
+/* Tub rim */
+.bathtub::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  height: 18px;
+  background: linear-gradient(180deg, #f0f8ff 0%, #d0eaf8 100%);
+  border: 3px solid #8fc8e0;
+  border-radius: 8px;
+}
+
+/* Tub legs */
+.bathtub-leg {
+  position: absolute;
+  bottom: -20px;
+  width: 16px;
+  height: 22px;
+  background: linear-gradient(180deg, #c8dff0, #a0c0d8);
+  border-radius: 0 0 6px 6px;
+  border: 2px solid #8fc8e0;
+}
+.bathtub-leg--left  { left: 40px; }
+.bathtub-leg--right { right: 40px; }
+
+/* Tap/faucet */
+.bathtub-tap {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  width: 28px;
+  height: 36px;
+}
+.bathtub-tap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 22px;
+  background: linear-gradient(180deg, #c8dff0, #8fc8e0);
+  border-radius: 5px;
+  border: 2px solid #7ab8d0;
+}
+.bathtub-tap::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 24px;
+  height: 10px;
+  background: linear-gradient(180deg, #d0eaf8, #a0c0d8);
+  border-radius: 5px;
+  border: 2px solid #7ab8d0;
+}
+
+/* Water splashing (active during rinse steps) */
+.bathtub--rinsing::before {
+  background: linear-gradient(180deg, rgba(80, 180, 255, 0.55) 0%, rgba(40, 140, 220, 0.7) 100%);
+}
+
+/* Sudsy water (after shampoo/scrub) */
+.bathtub--soapy::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(180, 230, 255, 0.65) 100%);
+}
+
+/* ── Bubble clusters ──────────────────────────────────────────────── */
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.bubbles--visible { opacity: 1; }
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(200,230,255,0.35));
+  border: 1px solid rgba(160, 210, 255, 0.7);
+  animation: bubble-float 2s ease-in-out infinite;
+}
+
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-8px) scale(1.05); }
+}
+
+/* ── Application progress ring ────────────────────────────────────── */
+
+.progress-ring-wrap {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 5;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: #4fc3f7;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+  filter: drop-shadow(0 0 4px rgba(79, 195, 247, 0.7));
+}
+
+/* ── Animal interactive state ────────────────────────────────────── */
+
+.animal-figure--active {
+  animation: animal-ready-pulse 1s ease-in-out infinite;
+}
+
+@keyframes animal-ready-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(79, 195, 247, 0.5)); }
+  50%       { filter: drop-shadow(0 0 12px rgba(79, 195, 247, 0.9)); }
+}
+
+/* ── Wash effects overlaid on animal ─────────────────────────────── */
+
+.wash-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 18;
+  animation: wash-effect-fade 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes wash-effect-fade {
+  from { opacity: 0.4; }
+  to   { opacity: 0.8; }
+}
+
+.wash-effect--rinse,
+.wash-effect--rinse2 {
+  background: radial-gradient(ellipse at 50% 40%, rgba(100, 200, 255, 0.45), transparent 70%);
+}
+
+.wash-effect--shampoo {
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.55), transparent 70%);
+}
+
+.wash-effect--scrub {
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 200, 0.45), transparent 70%);
+  animation: scrub-wiggle 0.15s ease-in-out infinite alternate;
+}
+
+@keyframes scrub-wiggle {
+  from { transform: rotate(-2deg) scale(1.02); }
+  to   { transform: rotate(2deg) scale(0.98); }
+}
+
+.wash-effect--dry {
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 240, 180, 0.45), transparent 70%);
+}
+
+/* ── Tool button active state ─────────────────────────────────────── */
+
+.tool-btn--active {
+  border-color: #4fc3f7;
+  background: rgba(220, 245, 255, 0.95);
+  box-shadow: 0 0 14px rgba(79, 195, 247, 0.55), 0 2px 8px rgba(79, 195, 247, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ── Dirt stains ──────────────────────────────────────────────────── */
+
+.dirt-stains {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 19;
+}
+
+.stain {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 1;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.stain--gone {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0) !important;
+}
+
+.animal-in-tub {
+  position: absolute;
+  bottom: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ── Dirt overlay ─────────────────────────────────────────────────── */
+
+.dirt-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+/* ── Sparkles (shown on clean animal) ────────────────────────────── */
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 18px;
+  animation: sparkle-pop 0.6s ease-out forwards;
+}
+
+@keyframes sparkle-pop {
+  0%   { transform: scale(0) rotate(0deg);   opacity: 1; }
+  60%  { transform: scale(1.4) rotate(20deg); opacity: 1; }
+  100% { transform: scale(1) rotate(10deg);  opacity: 0; }
+}
+
+/* ── Tool bar ─────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 16px;
+  margin-bottom: 14px;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 70px;
+  padding: 10px 6px 8px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2.5px solid rgba(42, 111, 168, 0.25);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3a7abf;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.2s, background 0.2s;
+  box-shadow: 0 2px 6px rgba(42, 111, 168, 0.1);
+}
+
+.tool-btn-emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Next expected tool glows */
+.tool-btn--next {
+  border-color: #ff9800;
+  background: rgba(255, 248, 230, 0.95);
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.45), 0 2px 8px rgba(255, 152, 0, 0.2);
+  animation: tool-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tool-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 152, 0, 0.45), 0 2px 8px rgba(255, 152, 0, 0.2); }
+  50%       { box-shadow: 0 0 22px rgba(255, 152, 0, 0.75), 0 2px 12px rgba(255, 152, 0, 0.35); }
+}
+
+.tool-btn--done {
+  opacity: 0.4;
+  cursor: default;
+  border-color: #4caf50;
+  background: rgba(220, 255, 220, 0.6);
+}
+
+.tool-btn--wrong {
+  animation: tool-shake 0.35s ease;
+  border-color: #f44336;
+  background: rgba(255, 220, 220, 0.9);
+}
+
+@keyframes tool-shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+.tool-btn:hover:not(.tool-btn--done) {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(42, 111, 168, 0.22);
+}
+.tool-btn:active:not(.tool-btn--done) {
+  transform: scale(0.95);
+}
+
+/* ── Mistakes indicator ───────────────────────────────────────────── */
+
+.mistakes-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.mistake-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f44336;
+  opacity: 0.85;
+  transition: transform 0.2s;
+}
+
+.mistake-dot--pop {
+  animation: dot-pop 0.3s ease;
+}
+
+@keyframes dot-pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ── Hint text ────────────────────────────────────────────────────── */
+
+.bath-hint {
+  font-size: 13px;
+  color: #5a9abf;
+  text-align: center;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESULT SCREEN
+   ═══════════════════════════════════════════════════════════════════ */
+
+.result-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(180deg, #b2e8ff 0%, #fffbe6 100%);
+  padding: 28px 20px;
+}
+
+.result-title {
+  font-size: 36px;
+  font-weight: 900;
+  color: #2a6fa8;
+  text-shadow: 0 2px 8px rgba(42, 111, 168, 0.25);
+}
+
+.result-animal-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-sparkles {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+}
+
+.result-sparkle {
+  position: absolute;
+  font-size: 22px;
+  animation: result-sparkle-spin 1.2s ease-out forwards;
+}
+
+@keyframes result-sparkle-spin {
+  0%   { transform: scale(0) rotate(0deg);   opacity: 1; }
+  60%  { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0.9) rotate(220deg); opacity: 0.7; }
+}
+
+/* ── Stars ────────────────────────────────────────────────────────── */
+
+.stars-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.star {
+  font-size: 40px;
+  line-height: 1;
+  filter: grayscale(1) opacity(0.3);
+  transition: filter 0.4s, transform 0.4s;
+}
+
+.star--earned {
+  filter: none;
+  animation: star-bounce 0.5s ease;
+}
+
+@keyframes star-bounce {
+  0%   { transform: scale(0) rotate(-20deg); }
+  70%  { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.result-subtitle {
+  font-size: 15px;
+  color: #5a9abf;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CSS ANIMALS
+   All animals are rendered inside .animal-figure, sized to fill their
+   container. Dirty state is applied via .animal-figure--dirty.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.animal-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ═══════════════════
+   DOG
+   ═══════════════════ */
+
+.animal--dog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+/* Dog body */
+.dog-body {
+  width: 56px;
+  height: 44px;
+  background: #d4a55a;
+  border-radius: 16px 16px 10px 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animal-figure--dirty .dog-body { background: #a87a3a; }
+
+/* Dog tail */
+.dog-body::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 4px;
+  width: 18px;
+  height: 10px;
+  background: #d4a55a;
+  border-radius: 8px;
+  transform: rotate(20deg);
+}
+.animal-figure--dirty .dog-body::after { background: #a87a3a; }
+
+/* Dog head */
+.dog-head {
+  width: 48px;
+  height: 42px;
+  background: #d4a55a;
+  border-radius: 50% 50% 42% 42%;
+  position: relative;
+  margin-bottom: -6px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 6px;
+}
+
+.animal-figure--dirty .dog-head { background: #a87a3a; }
+
+/* Dog snout */
+.dog-head::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 14px;
+  background: #e8b870;
+  border-radius: 50% 50% 44% 44%;
+}
+
+/* Dog ears */
+.dog-ear {
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 22px;
+  background: #b88840;
+  border-radius: 50% 50% 40% 40%;
+}
+.dog-ear--left  { left: 4px;  transform: rotate(-10deg); }
+.dog-ear--right { right: 4px; transform: rotate(10deg); }
+
+/* Dog eyes */
+.dog-eyes {
+  display: flex;
+  gap: 10px;
+  margin-top: -4px;
+}
+.dog-eye {
+  width: 8px;
+  height: 9px;
+  background: #2a1200;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+}
+.dog-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Dog nose */
+.dog-nose {
+  width: 8px;
+  height: 5px;
+  background: #2a1200;
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+/* Dog legs */
+.dog-legs {
+  display: flex;
+  gap: 12px;
+  margin-top: -2px;
+}
+.dog-leg {
+  width: 10px;
+  height: 16px;
+  background: #d4a55a;
+  border-radius: 5px 5px 7px 7px;
+}
+.animal-figure--dirty .dog-leg { background: #a87a3a; }
+
+/* ═══════════════════
+   CAT
+   ═══════════════════ */
+
+.animal--cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.cat-body {
+  width: 52px;
+  height: 42px;
+  background: #9b9bce;
+  border-radius: 14px 14px 10px 10px;
+  position: relative;
+}
+.animal-figure--dirty .cat-body { background: #6a6a9e; }
+
+/* Cat tail — curls up */
+.cat-body::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  width: 22px;
+  height: 8px;
+  background: #9b9bce;
+  border-radius: 0 8px 8px 0;
+  transform: rotate(-20deg);
+}
+.animal-figure--dirty .cat-body::after { background: #6a6a9e; }
+
+.cat-head {
+  width: 46px;
+  height: 40px;
+  background: #9b9bce;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: -4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 4px;
+}
+.animal-figure--dirty .cat-head { background: #6a6a9e; }
+
+/* Cat ears — triangles */
+.cat-ear {
+  position: absolute;
+  top: -14px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 18px solid #9b9bce;
+}
+.cat-ear--left  { left: 4px; }
+.cat-ear--right { right: 4px; }
+.animal-figure--dirty .cat-ear { border-bottom-color: #6a6a9e; }
+
+/* Inner ear */
+.cat-ear::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -4px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 9px solid #ffb0c8;
+}
+
+.cat-eyes {
+  display: flex;
+  gap: 10px;
+}
+.cat-eye {
+  width: 8px;
+  height: 10px;
+  background: #2ebb5e;
+  border-radius: 50%;
+  border: 2px solid #1a3a20;
+  position: relative;
+}
+.cat-eye::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: #1a3a20;
+  border-radius: 2px;
+}
+.cat-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Cat nose */
+.cat-nose {
+  width: 6px;
+  height: 4px;
+  background: #ff8fa0;
+  border-radius: 50% 50% 44% 44%;
+}
+
+/* Cat whiskers */
+.cat-whiskers {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.cat-whisker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cat-whisker {
+  width: 16px;
+  height: 1px;
+  background: rgba(42, 18, 0, 0.55);
+}
+.cat-whisker-group:last-child { align-items: flex-end; }
+
+.cat-legs {
+  display: flex;
+  gap: 10px;
+  margin-top: -2px;
+}
+.cat-leg {
+  width: 9px;
+  height: 14px;
+  background: #9b9bce;
+  border-radius: 5px 5px 7px 7px;
+}
+.animal-figure--dirty .cat-leg { background: #6a6a9e; }
+
+/* ═══════════════════
+   RABBIT
+   ═══════════════════ */
+
+.animal--rabbit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.rabbit-body {
+  width: 50px;
+  height: 46px;
+  background: #f0e8e0;
+  border-radius: 20px 20px 16px 16px;
+  position: relative;
+}
+.animal-figure--dirty .rabbit-body { background: #c0b0a0; }
+
+/* Fluffy tail */
+.rabbit-body::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.rabbit-head {
+  width: 42px;
+  height: 36px;
+  background: #f0e8e0;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: -4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+  flex-direction: column;
+  gap: 3px;
+}
+.animal-figure--dirty .rabbit-head { background: #c0b0a0; }
+
+/* Long ears */
+.rabbit-ear {
+  position: absolute;
+  top: -30px;
+  width: 10px;
+  height: 30px;
+  background: #f0e8e0;
+  border-radius: 5px 5px 3px 3px;
+}
+.rabbit-ear--left  { left: 8px;  transform: rotate(-8deg); }
+.rabbit-ear--right { right: 8px; transform: rotate(8deg); }
+.animal-figure--dirty .rabbit-ear { background: #c0b0a0; }
+
+/* Inner ear pink */
+.rabbit-ear::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 18px;
+  background: #ffb0c0;
+  border-radius: 3px;
+}
+
+.rabbit-eyes {
+  display: flex;
+  gap: 10px;
+}
+.rabbit-eye {
+  width: 7px;
+  height: 8px;
+  background: #e05070;
+  border-radius: 50%;
+  position: relative;
+}
+.rabbit-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.rabbit-nose {
+  width: 6px;
+  height: 4px;
+  background: #ffb0c0;
+  border-radius: 50%;
+}
+
+.rabbit-legs {
+  display: flex;
+  gap: 14px;
+  margin-top: -2px;
+}
+.rabbit-leg {
+  width: 11px;
+  height: 12px;
+  background: #f0e8e0;
+  border-radius: 5px 5px 8px 8px;
+}
+.animal-figure--dirty .rabbit-leg { background: #c0b0a0; }
+
+/* ═══════════════════
+   DUCK
+   ═══════════════════ */
+
+.animal--duck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.duck-body {
+  width: 58px;
+  height: 42px;
+  background: #ffe566;
+  border-radius: 22px 16px 14px 22px;
+  position: relative;
+}
+.animal-figure--dirty .duck-body { background: #c8b020; }
+
+/* Duck wing */
+.duck-body::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 16px;
+  background: #ffd020;
+  border-radius: 50% 50% 40% 50%;
+  transform: rotate(15deg);
+}
+
+/* Duck tail feather */
+.duck-body::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 0;
+  width: 14px;
+  height: 18px;
+  background: #ffe566;
+  border-radius: 4px 8px 4px 4px;
+  transform: rotate(20deg);
+}
+.animal-figure--dirty .duck-body::after { background: #c8b020; }
+
+.duck-head {
+  width: 38px;
+  height: 34px;
+  background: #ffe566;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: -4px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 6px;
+}
+.animal-figure--dirty .duck-head { background: #c8b020; }
+
+.duck-eye {
+  width: 8px;
+  height: 8px;
+  background: #1a1200;
+  border-radius: 50%;
+  position: relative;
+  margin-top: -4px;
+}
+.duck-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Duck bill */
+.duck-bill {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 8px;
+  background: #ff9520;
+  border-radius: 2px 6px 6px 2px;
+}
+
+.duck-feet {
+  display: flex;
+  gap: 12px;
+  margin-top: 0;
+}
+.duck-foot {
+  width: 18px;
+  height: 8px;
+  background: #ff9520;
+  border-radius: 2px 2px 6px 6px;
+  clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 50% 80%, 15% 100%);
+}
+
+/* ═══════════════════
+   HAMSTER
+   ═══════════════════ */
+
+.animal--hamster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.hamster-body {
+  width: 60px;
+  height: 46px;
+  background: #e8c890;
+  border-radius: 30px 30px 22px 22px;
+  position: relative;
+}
+.animal-figure--dirty .hamster-body { background: #b89050; }
+
+/* Chubby cheek pouches */
+.hamster-body::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 22px;
+  height: 20px;
+  background: #f0d4a0;
+  border-radius: 50%;
+}
+.hamster-body::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 20px;
+  background: #f0d4a0;
+  border-radius: 50%;
+}
+
+.hamster-head {
+  width: 50px;
+  height: 40px;
+  background: #e8c890;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: -8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 4px;
+}
+.animal-figure--dirty .hamster-head { background: #b89050; }
+
+/* Small round ears */
+.hamster-ear {
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  background: #e8c890;
+  border-radius: 50%;
+}
+.hamster-ear--left  { left: 4px; }
+.hamster-ear--right { right: 4px; }
+
+.hamster-ear::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #ffb0c0;
+  border-radius: 50%;
+}
+
+.hamster-eyes {
+  display: flex;
+  gap: 12px;
+}
+.hamster-eye {
+  width: 8px;
+  height: 9px;
+  background: #1a0800;
+  border-radius: 50%;
+  position: relative;
+}
+.hamster-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.hamster-nose {
+  width: 7px;
+  height: 5px;
+  background: #ff9090;
+  border-radius: 50%;
+}
+
+.hamster-feet {
+  display: flex;
+  gap: 18px;
+  margin-top: -4px;
+}
+.hamster-foot {
+  width: 13px;
+  height: 10px;
+  background: #e8c890;
+  border-radius: 6px 6px 8px 8px;
+}
+.animal-figure--dirty .hamster-foot { background: #b89050; }
+
+/* ═══════════════════
+   PIG
+   ═══════════════════ */
+
+.animal--pig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.pig-body {
+  width: 62px;
+  height: 48px;
+  background: #ffb0c0;
+  border-radius: 22px 22px 16px 16px;
+  position: relative;
+}
+.animal-figure--dirty .pig-body { background: #c07080; }
+
+/* Pig curly tail */
+.pig-body::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ff90a8;
+  border-radius: 50%;
+  border-bottom-color: transparent;
+}
+
+.pig-head {
+  width: 52px;
+  height: 44px;
+  background: #ffb0c0;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: -6px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 6px;
+}
+.animal-figure--dirty .pig-head { background: #c07080; }
+
+/* Round ears */
+.pig-ear {
+  position: absolute;
+  top: -10px;
+  width: 16px;
+  height: 16px;
+  background: #ff90a8;
+  border-radius: 50%;
+}
+.pig-ear--left  { left: 6px; }
+.pig-ear--right { right: 6px; }
+
+.pig-eyes {
+  display: flex;
+  gap: 12px;
+}
+.pig-eye {
+  width: 8px;
+  height: 9px;
+  background: #1a0800;
+  border-radius: 50%;
+  position: relative;
+}
+.pig-eye::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Pig snout */
+.pig-snout {
+  width: 22px;
+  height: 14px;
+  background: #ff90a8;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4px;
+}
+
+/* Nostrils */
+.pig-snout::before,
+.pig-snout::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: rgba(180, 50, 80, 0.5);
+  border-radius: 50%;
+}
+
+.pig-legs {
+  display: flex;
+  gap: 14px;
+  margin-top: -2px;
+}
+.pig-leg {
+  width: 11px;
+  height: 14px;
+  background: #ffb0c0;
+  border-radius: 5px 5px 8px 8px;
+}
+.animal-figure--dirty .pig-leg { background: #c07080; }
